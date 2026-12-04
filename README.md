@@ -405,4 +405,6 @@ uv run alembic revision --autogenerate -m "describe the change"
 uv run alembic check        # fails if the models and migrations have drifted apart
 ```
 
-Use `alembic` directly rather than `flasgo db`: Flasgo's wrapper only accepts an `alembic.ini` file.
+`flasgo db` (Flasgo 0.12.0 and later) reads the same `[tool.alembic]` table, so
+`uv run flasgo db check` and `uv run flasgo db current --check-heads` work too. Don't add an
+`alembic.ini`: `flasgo db` merges it with `[tool.alembic]`.
